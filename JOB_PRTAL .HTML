@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>JOB NILAYA ✨💼</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* =========================
+     THEME D — Cartoonish + Emoji + Fun
+     (applies to whole site; keeps features unchanged)
+     ========================= */
+  :root{
+    --fun-pink:#ff7acb;
+    --fun-yellow:#ffe168;
+    --fun-blue:#7acbff;
+    --fun-green:#93ff87;
+    --bg-1:#fff7d9;
+    --bg-2:#d4f1ff;
+    --card:#ffffff;
+    --muted:#6b7280;
+    --text:#0b1220;
+    --accent:#ff7acb;
+  }
+
+  /* page background animated gradient */
+  body{
+    margin:0;
+    font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;
+    background: linear-gradient(120deg,var(--bg-1), #fff3f8, var(--bg-2));
+    background-size: 400% 400%;
+    animation: bgShift 14s ease infinite;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  @keyframes bgShift{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  body.dark{
+    --card:#0b1724;
+    --muted:#9aa6b2;
+    --text:#e6eef8;
+    background: linear-gradient(120deg,#071022,#081426,#052028);
+  }
+
+  a{color:inherit;text-decoration:none}
+  .hide{display:none!important}
+
+  /* HEADER */
+  header.site{
+    position:fixed;top:0;left:0;right:0;height:72px;
+    display:flex;align-items:center;justify-content:space-between;padding:10px 22px;
+    background:linear-gradient(90deg,var(--fun-blue),var(--fun-pink));
+    color:#fff;z-index:50;border-bottom:4px solid rgba(255,255,255,0.08);
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+  .brand .logo{
+    width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#fff6, #ffffff33);
+    display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:20px;backdrop-filter: blur(4px);
+  }
+  nav.toplinks{display:flex;gap:14px;align-items:center}
+  nav.toplinks button{background:transparent;border:none;color:rgba(255,255,255,0.95);font-weight:700;cursor:pointer;padding:8px 12px;border-radius:10px}
+  nav.toplinks button:hover{background:rgba(255,255,255,0.06)}
+  .controls{display:flex;gap:10px;align-items:center}
+
+  /* LAYOUT WRAPPER */
+  main.wrap{max-width:1200px;margin:110px auto 80px;padding:0 18px}
+  .page{display:none}
+  .active{display:block}
+
+  /* FUN login/register card */
+  .login-shell{min-height:72vh;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap}
+  .glass-card{
+    width:100%;max-width:440px;padding:24px;border-radius:18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+    border:2px solid rgba(255,255,255,0.8);
+    box-shadow: 0 12px 40px rgba(11,121,246,0.08);
+    transform: translateY(12px);
+    opacity:0; animation: slideIn 600ms ease forwards;
+  }
+  body.dark .glass-card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 10px 30px rgba(2,6,23,0.5);
+  }
+  @keyframes slideIn{ to{transform:none;opacity:1} }
+
+  .brand-big{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .brand-big .logo-emoji{width:64px;height:64px;border-radius:12px;background:linear-gradient(90deg,var(--fun-yellow),var(--fun-pink));display:flex;align-items:center;justify-content:center;font-size:26px}
+  .brand-big h1{font-size:20px;margin:0}
+  .muted-white{color:rgba(0,0,0,0.5);font-size:13px}
+  body.dark .muted-white{color:rgba(255,255,255,0.8)}
+
+  /* tabs */
+  .tabs{display:flex;gap:8px;margin:8px 0 16px}
+  .tab{flex:1;padding:10px;border-radius:12px;text-align:center;cursor:pointer;font-weight:700}
+  .tab.login{background:linear-gradient(90deg,#fff,#fff5); color:var(--fun-blue)}
+  .tab.register{background:linear-gradient(90deg,#fff5,#fff); color:var(--fun-pink)}
+  .tab.active{box-shadow:0 8px 20px rgba(0,0,0,0.08); transform:translateY(-2px)}
+
+  /* inputs (visible in light and dark) */
+  .input{
+    width:100%;padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.08);background:#fff;color:var(--text);
+    margin:8px 0;outline:none;font-size:15px;
+  }
+  body.dark .input{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+  /* Register-specific visibility in light mode (your requested fix) */
+  body:not(.dark) #auth-register .input {
+    background: #ffffff;
+    color: #0b1220;
+    border: 1px solid #dcdcdc;
+  }
+  body:not(.dark) #auth-register .input::placeholder { color:#666; }
+
+  .btn-fill{width:100%;padding:12px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--fun-blue),var(--fun-pink));color:white;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.12)}
+  .btn-fill:hover{transform:translateY(-2px)}
+  .small-link{color:var(--fun-blue);cursor:pointer;text-decoration:underline;margin-left:6px}
+
+  /* right marketing card */
+  .promo{
+    max-width:420px;padding:20px;border-radius:16px;background:linear-gradient(90deg,#fff8ea,#fef6ff);box-shadow:0 10px 30px rgba(0,0,0,0.06)
+  }
+  body.dark .promo{background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01)); color:var(--text)}
+
+  /* hero */
+  .hero{
+    padding:26px;border-radius:16px;background:linear-gradient(90deg,var(--fun-pink),var(--fun-blue));color:#fff;
+    box-shadow:0 18px 40px rgba(0,0,0,0.08);display:flex;justify-content:space-between;align-items:center;gap:20px;
+  }
+  .hero h2{margin:0;font-size:26px}
+  .hero p{margin:8px 0;color:rgba(255,255,255,0.95)}
+
+  /* filters */
+  .filters{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+  .filters input,.filters select{padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);min-width:160px}
+
+  /* layout */
+  .layout{display:grid;grid-template-columns:260px 1fr;gap:16px;margin-top:18px}
+  .sidebar{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.04)}
+  .category{padding:8px;border-radius:8px;margin-bottom:8px;cursor:pointer;color:var(--muted)}
+  .category.active{background:linear-gradient(90deg,rgba(122,203,255,0.12),rgba(255,122,203,0.08));color:var(--fun-blue);font-weight:700}
+
+  .job-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .job-card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.06);transform:translateY(0);transition:transform .18s}
+  .job-card:hover{transform:translateY(-6px)}
+  .job-card h3{margin:0 0 8px;font-size:18px}
+  .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .salary{font-weight:800;margin-bottom:8px}
+  .job-actions{display:flex;gap:8px}
+
+  /* form card */
+  .form-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .form-field input, .form-field select, .form-field textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+  .muted{color:var(--muted);font-size:13px}
+  footer{margin:36px 0 80px;text-align:center;color:var(--muted)}
+
+  /* responsive */
+  @media (max-width:1000px){ .job-grid{grid-template-columns:repeat(2,1fr)} .layout{grid-template-columns:1fr} }
+  @media (max-width:620px){ .job-grid{grid-template-columns:1fr} .glass-card{max-width:92%} .promo{display:none} }
+</style>
+</head>
+<body>
+<header class="site" role="banner">
+  <div class="brand">
+    <div class="logo">✨</div>
+    <div style="font-weight:900">JOB NILAYA <span style="font-weight:600;font-size:13px;margin-left:6px">💼</span></div>
+  </div>
+
+  <nav class="toplinks" role="navigation" aria-label="Main navigation">
+    <button onclick="route('home')">Home</button>
+    <button onclick="route('explore')">Explore</button>
+    <button onclick="route('post')">Post Job</button>
+    <button onclick="route('apps')">Applicants</button>
+    <button onclick="route('profile')">Profile</button>
+  </nav>
+
+  <div class="controls" role="region" aria-label="controls">
+    <label style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:700">
+      <input id="darkToggle" type="checkbox" style="transform:scale(1.05)" />
+      Dark
+    </label>
+    <button id="logoutBtn" class="btn" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.12);padding:8px 12px;border-radius:8px" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<main class="wrap" role="main">
+  <!-- LOGIN / REGISTER -->
+  <section id="page-login" class="page">
+    <div class="login-shell">
+      <div class="glass-card" role="dialog" aria-labelledby="authTitle">
+        <div class="brand-big">
+          <div class="logo-emoji">✨💼</div>
+          <div>
+            <h1 id="authTitle" style="color:var(--text);">JOB NILAYA</h1>
+            <div class="muted-white">Welcome — sign in or register to continue</div>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <div id="tab-login" class="tab login active" role="tab" aria-selected="true" onclick="setAuthTab('login')">Login</div>
+          <div id="tab-register" class="tab register inactive" role="tab" aria-selected="false" onclick="setAuthTab('register')">Register</div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div id="auth-login" style="margin-top:6px">
+          <input id="login_user" class="input" type="text" placeholder="Username" />
+          <input id="login_pass" class="input" type="password" placeholder="Password" />
+          <button class="btn-fill" onclick="handleLogin()">Sign in</button>
+          <div style="margin-top:10px" class="muted-white">New here? <span class="small-link" onclick="setAuthTab('register')">Create an account</span></div>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="auth-register" style="margin-top:12px;display:none">
+          <input id="reg_user" class="input" type="text" placeholder="Choose username" />
+          <input id="reg_pass" class="input" type="password" placeholder="Password" />
+          <input id="reg_pass2" class="input" type="password" placeholder="Confirm password" />
+          <button class="btn-fill" onclick="handleRegister()">Register</button>
+          <div style="margin-top:10px" class="muted-white">Already have an account? <span class="small-link" onclick="setAuthTab('login')">Sign in</span></div>
+        </div>
+      </div>
+
+      <div class="promo" aria-hidden="true">
+        <h3 style="margin-top:0">Find great jobs — fast 🎉</h3>
+        <p style="margin:8px 0 14px;color:var(--muted)">Explore hundreds of roles across categories and locations. Apply with your profile in one click.</p>
+        <ul style="margin-left:18px;color:var(--muted)">
+          <li>30+ categories</li>
+          <li>30+ locations</li>
+          <li>Friendly, emoji-rich UI</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="page-home" class="page">
+    <div class="hero" role="region">
+      <div>
+        <h2 id="homeTitle">👋 Welcome, USER</h2>
+        <p id="homeSub" style="margin-top:8px">Your journey to the next role starts here — explore curated jobs and apply quickly.</p>
+      </div>
+      <div>
+        <button class="btn-fill" style="background:linear-gradient(90deg,var(--fun-yellow),var(--fun-pink));color:#0b1220" onclick="route('explore')">🚀 Let's Go</button>
+      </div>
+    </div>
+
+    <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <div style="background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.06);min-width:160px">
+        <div style="font-size:16px;font-weight:700">Saved Jobs</div>
+        <div class="muted" id="homeSaved">0</div>
+      </div>
+      <div style="background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.06);min-width:160px">
+        <div style="font-size:16px;font-weight:700">Applicants</div>
+        <div class="muted" id="homeApps">0</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section id="page-explore" class="page" aria-labelledby="exploreTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h3 id="exploreTitle">Explore Jobs 🔎</h3>
+      <div class="muted">Showing <span id="jobCount">0</span> jobs</div>
+    </div>
+
+    <div class="filters" role="search" aria-label="Filters">
+      <input id="searchBox" type="text" placeholder="Search title, company, keywords" oninput="debouncedRender()" />
+      <select id="locSelect" onchange="renderJobs()"><option value="">All locations</option></select>
+      <select id="catSelect" onchange="renderJobs()"><option value="">All categories</option></select>
+      <select id="companySelect" onchange="renderJobs()"><option value="">All companies</option></select>
+      <button class="btn-fill" style="background:linear-gradient(90deg,var(--fun-blue),var(--fun-pink))" onclick="renderJobs()">Apply</button>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Categories">
+        <h4 style="margin-top:0">Categories</h4>
+        <div id="categoriesBox"></div>
+        <hr style="margin:12px 0;opacity:0.06" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button onclick="clearFilters()" style="border:1px solid #eee;padding:8px 10px;border-radius:8px;background:transparent;cursor:pointer">Clear</button>
+          <button onclick="sortSalary()" style="border:1px solid #eee;padding:8px 10px;border-radius:8px;background:transparent;cursor:pointer">Sort by salary</button>
+        </div>
+      </aside>
+
+      <section>
+        <div class="job-grid" id="jobsBox" aria-live="polite"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- POST -->
+  <section id="page-post" class="page">
+    <div class="form-card" role="form" aria-label="Post job">
+      <h3 style="margin-top:0">Post a Job ✍️</h3>
+      <div class="grid-2">
+        <div class="form-field"><label class="muted">Title</label><input id="postTitle" type="text" /></div>
+        <div class="form-field"><label class="muted">Company</label><input id="postCompany" type="text" /></div>
+      </div>
+      <div class="grid-3">
+        <div class="form-field"><label class="muted">Location</label><select id="postLocation"></select></div>
+        <div class="form-field"><label class="muted">Category</label><select id="postCategory"></select></div>
+        <div class="form-field"><label class="muted">Salary (₹)</label><input id="postSalary" type="number" /></div>
+      </div>
+      <div class="form-field"><label class="muted">Description</label><textarea id="postDesc"></textarea></div>
+      <div style="text-align:right"><button class="btn-fill" onclick="submitPost()">Post Job</button></div>
+    </div>
+  </section>
+
+  <!-- APPLICANTS -->
+  <section id="page-apps" class="page">
+    <h3>Applicants 📬</h3>
+    <div id="appsList"></div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="page-profile" class="page">
+    <div class="form-card" role="form" aria-label="Profile">
+      <h3 style="margin-top:0">Profile 👤</h3>
+      <div class="grid-2">
+        <div class="form-field"><label class="muted">First name</label><input id="pf_first" type="text" /></div>
+        <div class="form-field"><label class="muted">Last name</label><input id="pf_last" type="text" /></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-field"><label class="muted">Phone</label><input id="pf_phone" type="tel" /></div>
+        <div class="form-field"><label class="muted">Email</label><input id="pf_email" type="email" /></div>
+      </div>
+
+      <div class="form-field"><label class="muted">Address</label><textarea id="pf_address"></textarea></div>
+
+      <div class="grid-2">
+        <div class="form-field"><label class="muted">Qualification</label><input id="pf_qual" type="text" /></div>
+        <div class="form-field"><label class="muted">Experience (years)</label><input id="pf_exp" type="number" min="0"/></div>
+      </div>
+
+      <div class="form-field"><label class="muted">Skills (comma separated)</label><input id="pf_skills" type="text" /></div>
+
+      <div style="text-align:right;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" onclick="loadProfile()">Load</button>
+        <button class="btn-fill" onclick="saveProfile()">Save Profile</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 Job Nilaya — built with ❤️</footer>
+</main>
+
+<script>
+/* =========================
+   Full Single-file JS (features unchanged)
+   - Storage keys
+   - Sample jobs (30+)
+   - Login/Register (simple)
+   - Hash routing: #login, #home, #explore, #post, #apps, #profile
+   - Dark toggle
+   - Explore filters, apply, post job, applicants, profile save
+   ========================= */
+
+const KEY_USERS = 'jn_users_v1';
+const KEY_SESSION = 'jn_session_v1';
+const KEY_JOBS = 'jn_jobs_v1';
+const KEY_APPS = 'jn_apps_v1';
+const KEY_PROFILE = 'jn_profile_v1';
+const KEY_DARK = 'jn_dark_v1';
+
+const CATEGORIES = ['Cloud','Data Science','Design','Development','AI','ML','Finance','HR','Marketing','Product','QA','Security','SysAdmin','DevOps','Mobile','Frontend','Backend','FullStack','Embedded','GameDev','Research','Sales','Customer Success','Business Analyst','Analytics','Support','Legal','Operations','Content','Teaching'];
+const LOCATIONS = ['Bangalore','Chennai','Mumbai','Hyderabad','Pune','Delhi','Gurgaon','Noida','Kolkata','Ahmedabad','Jaipur','Lucknow','Coimbatore','Mysore','Vishakhapatnam','Nagpur','Indore','Patna','Goa','Dehradun','Vijayawada','Kochi','Bhubaneswar','Thiruvananthapuram','Remote','USA','UK','Canada','Singapore','Australia'];
+
+const SAMPLE_JOBS = [
+  {title:'Software Engineer',company:'Google',location:'Bangalore',category:'Development',salary:150000,desc:'Backend systems, microservices & scalable APIs.'},
+  {title:'Frontend Developer',company:'Flipkart',location:'Bangalore',category:'Frontend',salary:120000,desc:'React + TypeScript development.'},
+  {title:'Data Scientist',company:'Wipro',location:'Delhi',category:'Data Science',salary:180000,desc:'ML models & data pipelines.'},
+  {title:'Cloud Architect',company:'Amazon',location:'Hyderabad',category:'Cloud',salary:300000,desc:'Design and operationalize cloud infra.'},
+  {title:'UI/UX Designer',company:'TCS',location:'Pune',category:'Design',salary:90000,desc:'Product UX and rapid prototyping.'},
+  {title:'DevOps Engineer',company:'Adobe',location:'Bangalore',category:'DevOps',salary:140000,desc:'CI/CD and automation.'},
+  {title:'Mobile Developer',company:'Samsung',location:'Noida',category:'Mobile',salary:110000,desc:'Android / iOS apps.'},
+  {title:'Security Analyst',company:'Cisco',location:'Bangalore',category:'Security',salary:160000,desc:'SOC & vulnerability management.'},
+  {title:'Product Manager',company:'Netflix',location:'Hyderabad',category:'Product',salary:250000,desc:'Lead product vision & strategy.'},
+  {title:'QA Automation Engineer',company:'Accenture',location:'Mumbai',category:'QA',salary:80000,desc:'Test automation & frameworks.'},
+  {title:'Machine Learning Engineer',company:'Oracle',location:'Pune',category:'AI',salary:210000,desc:'Deploy ML models to production.'},
+  {title:'Business Analyst',company:'Deloitte',location:'Mumbai',category:'Business Analyst',salary:100000,desc:'Business requirements & analysis.'},
+  {title:'Systems Administrator',company:'HCL',location:'Kolkata',category:'SysAdmin',salary:75000,desc:'Server administration & monitoring.'},
+  {title:'Research Scientist',company:'IIT Research',location:'Bangalore',category:'Research',salary:200000,desc:'AI research and publications.'},
+  {title:'Content Writer',company:'Zomato',location:'Bangalore',category:'Content',salary:60000,desc:'Marketing & product content.'},
+  {title:'Sales Executive',company:'SAP',location:'Gurgaon',category:'Sales',salary:70000,desc:'Enterprise sales & demos.'},
+  {title:'Customer Success Manager',company:'Zendesk',location:'Pune',category:'Customer Success',salary:95000,desc:'SaaS customer onboarding.'},
+  {title:'Embedded Engineer',company:'Bosch',location:'Chennai',category:'Embedded',salary:120000,desc:'Firmware & hardware integration.'},
+  {title:'Game Developer',company:'Ubisoft',location:'Bangalore',category:'GameDev',salary:160000,desc:'Gameplay systems & engine work.'},
+  {title:'Analytics Engineer',company:'McKinsey',location:'Delhi',category:'Analytics',salary:140000,desc:'Data modeling & dashboards.'},
+  {title:'Legal Counsel',company:'Reliance',location:'Mumbai',category:'Legal',salary:200000,desc:'Contracts and compliance.'},
+  {title:'Operations Manager',company:'Ola',location:'Bangalore',category:'Operations',salary:115000,desc:'Logistics & process improvements.'},
+  {title:'Teacher / Trainer',company:'Udemy',location:'Remote',category:'Teaching',salary:70000,desc:'Online course creation.'},
+  {title:'Product Designer',company:'Paytm',location:'Noida',category:'Design',salary:110000,desc:'UX research & flows.'},
+  {title:'Cloud Engineer',company:'Microsoft',location:'Bangalore',category:'Cloud',salary:210000,desc:'Azure infra & automation.'},
+  {title:'Data Engineer',company:'Tesla',location:'Pune',category:'Data Science',salary:200000,desc:'Data pipelines & warehousing.'},
+  {title:'Marketing Manager',company:'Amazon',location:'Chennai',category:'Marketing',salary:140000,desc:'Brand & performance marketing.'},
+  {title:'HR Business Partner',company:'Capgemini',location:'Gurgaon',category:'HR',salary:90000,desc:'Talent & employee relations.'},
+  {title:'Support Engineer',company:'Freshworks',location:'Chennai',category:'Support',salary:65000,desc:'Technical customer support.'},
+  {title:'Fullstack Engineer',company:'Freshworks',location:'Chennai',category:'FullStack',salary:135000,desc:'Node + React fullstack development.'}
+];
+
+function init(){
+  if(!localStorage.getItem(KEY_USERS)) localStorage.setItem(KEY_USERS, JSON.stringify([]));
+  if(!localStorage.getItem(KEY_JOBS)) localStorage.setItem(KEY_JOBS, JSON.stringify(SAMPLE_JOBS));
+  if(!localStorage.getItem(KEY_APPS)) localStorage.setItem(KEY_APPS, JSON.stringify([]));
+  if(!localStorage.getItem(KEY_PROFILE)) localStorage.setItem(KEY_PROFILE, JSON.stringify({}));
+  if(localStorage.getItem(KEY_DARK) === '1'){ document.body.classList.add('dark'); document.getElementById('darkToggle').checked = true; }
+}
+init();
+
+/* AUTH tabs */
+function setAuthTab(which){
+  document.getElementById('auth-login').style.display = which==='login' ? '' : 'none';
+  document.getElementById('auth-register').style.display = which==='register' ? '' : 'none';
+  document.getElementById('tab-login').classList.toggle('active', which==='login');
+  document.getElementById('tab-register').classList.toggle('active', which==='register');
+  ['reg_user','reg_pass','reg_pass2','login_user','login_pass'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
+}
+
+/* Register & Login */
+function handleRegister(){
+  const username = (document.getElementById('reg_user').value || '').trim();
+  const password = (document.getElementById('reg_pass').value || '');
+  const password2 = (document.getElementById('reg_pass2').value || '');
+  if(!username || !password){ alert('Username and password required'); return; }
+  if(password !== password2){ alert('Passwords do not match'); return; }
+  const users = JSON.parse(localStorage.getItem(KEY_USERS) || '[]');
+  if(users.find(u => u.username.toLowerCase() === username.toLowerCase())){ alert('Username already exists'); return; }
+  users.push({ username, password });
+  localStorage.setItem(KEY_USERS, JSON.stringify(users));
+  alert('Registered — please login now');
+  setAuthTab('login');
+  document.getElementById('login_user').value = username;
+}
+
+function handleLogin(){
+  const username = (document.getElementById('login_user').value || '').trim();
+  const password = (document.getElementById('login_pass').value || '');
+  if(!username || !password){ alert('Enter username and password'); return; }
+  const users = JSON.parse(localStorage.getItem(KEY_USERS) || '[]');
+  const user = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+  if(!user){ alert('Invalid credentials'); return; }
+  localStorage.setItem(KEY_SESSION, JSON.stringify({ username: user.username }));
+  if(!localStorage.getItem(KEY_PROFILE)) localStorage.setItem(KEY_PROFILE, JSON.stringify({}));
+  route('home');
+}
+
+/* session utils */
+function getSession(){ try{ return JSON.parse(localStorage.getItem(KEY_SESSION) || 'null'); } catch(e){ return null; } }
+function logout(){ localStorage.removeItem(KEY_SESSION); route('login'); }
+
+/* router */
+function route(page){
+  const sess = getSession();
+  if(!sess && page !== 'login'){ location.hash = 'login'; showPage('login'); return; }
+  location.hash = page;
+  showPage(page);
+}
+function showPage(page){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  const map = { login:'page-login', home:'page-home', explore:'page-explore', post:'page-post', apps:'page-apps', profile:'page-profile' };
+  const id = map[page] || 'page-login';
+  document.getElementById(id).classList.add('active');
+  if(page === 'login'){ setAuthTab('login'); updateHeaderForAuth(false); }
+  if(page === 'home'){ loadHome(); updateHeaderForAuth(true); }
+  if(page === 'explore'){ populateFilters(); renderJobs(); updateHeaderForAuth(true); }
+  if(page === 'post'){ fillPostSelects(); updateHeaderForAuth(true); }
+  if(page === 'apps'){ renderApplicants(); updateHeaderForAuth(true); }
+  if(page === 'profile'){ loadProfile(); updateHeaderForAuth(true); }
+}
+window.addEventListener('hashchange', ()=>{ const p=(location.hash||'#login').replace('#',''); showPage(p); });
+(function(){ const p=(location.hash||'#login').replace('#',''); showPage(p); })();
+function updateHeaderForAuth(isAuth){
+  document.querySelectorAll('nav.toplinks button').forEach(b => b.disabled = !isAuth);
+  document.getElementById('logoutBtn').style.display = isAuth ? '' : 'none';
+}
+
+/* dark toggle */
+document.getElementById('darkToggle').addEventListener('change', (e)=> {
+  const on = e.target.checked;
+  document.body.classList.toggle('dark', on);
+  localStorage.setItem(KEY_DARK, on ? '1' : '0');
+});
+
+/* home */
+function loadHome(){
+  const sess = getSession();
+  const profile = JSON.parse(localStorage.getItem(KEY_PROFILE) || '{}');
+  const name = profile.first ? profile.first : (sess ? sess.username : 'USER');
+  document.getElementById('homeTitle').innerText = `👋 Welcome, ${name.toUpperCase()}`;
+  const apps = JSON.parse(localStorage.getItem(KEY_APPS) || '[]');
+  document.getElementById('homeApps').innerText = apps.length;
+  const jobs = JSON.parse(localStorage.getItem(KEY_JOBS) || '[]');
+  document.getElementById('homeSaved').innerText = jobs.length;
+}
+
+/* filters & jobs */
+function populateFilters(){
+  const jobs = JSON.parse(localStorage.getItem(KEY_JOBS) || '[]');
+  const locs = Array.from(new Set([...LOCATIONS, ...jobs.map(j => j.location)])).sort();
+  const cats = Array.from(new Set([...CATEGORIES, ...jobs.map(j => j.category)])).sort();
+  const comps = Array.from(new Set(jobs.map(j => j.company))).sort();
+  document.getElementById('locSelect').innerHTML = '<option value="">All locations</option>' + locs.map(l=>`<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
+  document.getElementById('catSelect').innerHTML = '<option value="">All categories</option>' + cats.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  document.getElementById('companySelect').innerHTML = '<option value="">All companies</option>' + comps.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  const box = document.getElementById('categoriesBox');
+  box.innerHTML = `<div class="category active" onclick="selectCategory('')">All</div>` + cats.map(c=>`<div class="category" onclick="selectCategory('${escapeHtml(c)}')">${escapeHtml(c)}</div>`).join('');
+}
+let renderTimeout = null;
+function debouncedRender(){ clearTimeout(renderTimeout); renderTimeout = setTimeout(renderJobs, 220); }
+
+function renderJobs(){
+  const all = JSON.parse(localStorage.getItem(KEY_JOBS) || '[]');
+  const q = (document.getElementById('searchBox').value || '').toLowerCase();
+  const loc = document.getElementById('locSelect').value;
+  const cat = document.getElementById('catSelect').value;
+  const company = document.getElementById('companySelect').value;
+  const filtered = all.filter(j=>{
+    const text=(j.title+' '+j.company+' '+j.desc+' '+j.category).toLowerCase();
+    return (q?text.includes(q):true) && (loc?j.location===loc:true) && (cat?j.category===cat:true) && (company?j.company===company:true);
+  });
+  const jobsBox = document.getElementById('jobsBox');
+  jobsBox.innerHTML = filtered.map((j,i)=>`
+    <div class="job-card" tabindex="0">
+      <h3>${escapeHtml(j.title)}</h3>
+      <div class="meta">${escapeHtml(j.company)} • ${escapeHtml(j.location)}</div>
+      <div class="salary">₹ ${formatNumber(j.salary || 0)}</div>
+      <div style="color:var(--muted);margin-top:6px">${escapeHtml(j.desc)}</div>
+      <div class="job-actions" style="margin-top:12px">
+        <button onclick="viewJob(${i})" style="padding:8px 10px;border-radius:8px;border:1px solid #eee;cursor:pointer">Details</button>
+        <button onclick="applyToJob(${i})" style="padding:8px 10px;border-radius:8px;background:linear-gradient(90deg,var(--fun-blue),var(--fun-pink));color:#fff;border:none;cursor:pointer">Apply</button>
+      </div>
+    </div>
+  `).join('') || `<div style="grid-column:1/-1;text-align:center;color:var(--muted)">No jobs found</div>`;
+  document.getElementById('jobCount').innerText = filtered.length;
+}
+
+function selectCategory(cat){
+  document.querySelectorAll('#categoriesBox .category').forEach(el=>el.classList.remove('active'));
+  Array.from(document.querySelectorAll('#categoriesBox .category')).find(el=>el.innerText === (cat || 'All'))?.classList.add('active');
+  document.getElementById('catSelect').value = cat;
+  renderJobs();
+}
+
+function viewJob(index){
+  const all = JSON.parse(localStorage.getItem(KEY_JOBS) || '[]');
+  const q = (document.getElementById('searchBox').value || '').toLowerCase();
+  const loc = document.getElementById('locSelect').value;
+  const cat = document.getElementById('catSelect').value;
+  const company = document.getElementById('companySelect').value;
+  const visible = all.filter(j=>{
+    const text=(j.title+' '+j.company+' '+j.desc+' '+j.category).toLowerCase();
+    return (q?text.includes(q):true) && (loc?j.location===loc:true) && (cat?j.category===cat:true) && (company?j.company===company:true);
+  });
+  const job = visible[index];
+  if(!job) return alert('Job not found');
+  alert(`${job.title}\n\nCompany: ${job.company}\nLocation: ${job.location}\nCategory: ${job.category}\nSalary: ₹${formatNumber(job.salary || 0)}\n\n${job.desc}`);
+}
+
+function applyToJob(index){
+  const all = JSON.parse(localStorage.getItem(KEY_JOBS) || '[]');
+  const q = (document.getElementById('searchBox').value || '').toLowerCase();
+  const loc = document.getElementById('locSelect').value;
+  const cat = document.getElementById('catSelect').value;
+  const company = document.getElementById('companySelect').value;
+  const visible = all.filter(j=>{
+    const text=(j.title+' '+j.company+' '+j.desc+' '+j.category).toLowerCase();
+    return (q?text.includes(q):true) && (loc?j.location===loc:true) && (cat?j.category===cat:true) && (company?j.company===company:true);
+  });
+  const job = visible[index];
+  if(!job) return alert('Unable to apply');
+  const sess = getSession();
+  const applicant = sess ? sess.username : prompt('Enter your name to apply');
+  if(!applicant) return;
+  const apps = JSON.parse(localStorage.getItem(KEY_APPS) || '[]');
+  apps.unshift({ job, applicant, appliedAt: new Date().toISOString() });
+  localStorage.setItem(KEY_APPS, JSON.stringify(apps));
+  alert('Applied successfully!');
+  route('apps');
+  renderApplicants();
+}
+
+/* POST */
+function fillPostSelects(){
+  const locSel = document.getElementById('postLocation');
+  const catSel = document.getElementById('postCategory');
+  if(locSel) locSel.innerHTML = LOCATIONS.map(l=>`<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
+  if(catSel) catSel.innerHTML = CATEGORIES.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+}
+
+function submitPost(){
+  const title = (document.getElementById('postTitle').value || '').trim();
+  const company = (document.getElementById('postCompany').value || '').trim();
+  const location = (document.getElementById('postLocation').value || '').trim();
+  const category = (document.getElementById('postCategory').value || '').trim();
+  const salary = parseInt(document.getElementById('postSalary').value || '0',10);
+  const desc = (document.getElementById('postDesc').value || '').trim();
+  if(!title || !company){ alert('Please enter title and company'); return; }
+  const jobs = JSON.parse(localStorage.getItem(KEY_JOBS) || '[]');
+  jobs.unshift({ title, company, location: location||'Remote', category: category||'Other', salary: isNaN(salary)?50000:salary, desc });
+  localStorage.setItem(KEY_JOBS, JSON.stringify(jobs));
+  alert('Job posted');
+  route('explore');
+  populateFilters();
+  renderJobs();
+}
+
+/* APPLICANTS */
+function renderApplicants(){
+  const apps = JSON.parse(localStorage.getItem(KEY_APPS) || '[]');
+  const out = document.getElementById('appsList');
+  if(!apps.length){ out.innerHTML = '<div class="form-card"><h4>No applicants yet</h4></div>'; return; }
+  out.innerHTML = apps.map(a=>`
+    <div class="form-card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <h4 style="margin:0">${escapeHtml(a.job.title)}</h4>
+          <div class="muted">${escapeHtml(a.job.company)} • ${escapeHtml(a.job.location)}</div>
+        </div>
+        <div style="text-align:right;color:var(--muted)">${escapeHtml(a.applicant)}<div style="font-size:12px">${new Date(a.appliedAt).toLocaleString()}</div></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* PROFILE */
+function loadProfile(){
+  const profile = JSON.parse(localStorage.getItem(KEY_PROFILE) || '{}');
+  document.getElementById('pf_first').value = profile.first || '';
+  document.getElementById('pf_last').value = profile.last || '';
+  document.getElementById('pf_phone').value = profile.phone || '';
+  document.getElementById('pf_email').value = profile.email || '';
+  document.getElementById('pf_address').value = profile.address || '';
+  document.getElementById('pf_qual').value = profile.qualification || '';
+  document.getElementById('pf_exp').value = profile.experience || '';
+  document.getElementById('pf_skills').value = profile.skills || '';
+}
+
+function saveProfile(){
+  const profile = {
+    first: (document.getElementById('pf_first').value || '').trim(),
+    last: (document.getElementById('pf_last').value || '').trim(),
+    phone: (document.getElementById('pf_phone').value || '').trim(),
+    email: (document.getElementById('pf_email').value || '').trim(),
+    address: (document.getElementById('pf_address').value || '').trim(),
+    qualification: (document.getElementById('pf_qual').value || '').trim(),
+    experience: (document.getElementById('pf_exp').value || '').trim(),
+    skills: (document.getElementById('pf_skills').value || '').trim()
+  };
+  localStorage.setItem(KEY_PROFILE, JSON.stringify(profile));
+  const sess = getSession();
+  if(sess && profile.first){ sess.username = profile.first; localStorage.setItem(KEY_SESSION, JSON.stringify(sess)); }
+  alert('Profile saved');
+  loadHomeStats();
+}
+
+/* HELPERS */
+function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function formatNumber(n){ return (n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function getSession(){ try{ return JSON.parse(localStorage.getItem(KEY_SESSION) || 'null'); }catch(e){return null;} }
+function loadHomeStats(){ const apps = JSON.parse(localStorage.getItem(KEY_APPS) || '[]'); document.getElementById('homeApps').innerText = apps.length; const jobs = JSON.parse(localStorage.getItem(KEY_JOBS) || '[]'); document.getElementById('homeSaved').innerText = jobs.length; updateWelcomeText(); }
+function updateWelcomeText(){ const profile = JSON.parse(localStorage.getItem(KEY_PROFILE) || '{}'); const sess = getSession(); const name = profile.first || (sess ? sess.username : 'USER'); document.getElementById('homeTitle').innerText = `👋 Welcome, ${escapeHtml(String(name).toUpperCase())}`; }
+
+/* misc */
+function clearFilters(){ document.getElementById('searchBox').value=''; document.getElementById('locSelect').value=''; document.getElementById('catSelect').value=''; document.getElementById('companySelect').value=''; renderJobs(); }
+function sortSalary(){ const jobs = JSON.parse(localStorage.getItem(KEY_JOBS) || '[]'); jobs.sort((a,b) => (b.salary||0)-(a.salary||0)); localStorage.setItem(KEY_JOBS, JSON.stringify(jobs)); renderJobs(); }
+
+/* BOOTSTRAP */
+window.addEventListener('DOMContentLoaded', ()=>{
+  updateHeaderForAuth(!!getSession());
+  populateFilters();
+  fillPostSelects();
+  renderJobs();
+  const initial = (location.hash || '#login').replace('#','');
+  showPage(initial);
+  if(localStorage.getItem(KEY_DARK) === '1'){ document.getElementById('darkToggle').checked = true; document.body.classList.add('dark'); }
+  if(getSession() && (initial === 'login' || !initial)) { route('home'); }
+});
+</script>
+</body>
+</html>
